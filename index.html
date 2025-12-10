@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartStock Inventory Prediction</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #f9fafb;
+        }
+
+        .card {
+            background: #0b1220;
+            border-radius: 16px;
+            padding: 30px 35px;
+            width: 420px;
+            box-shadow: 0 18px 35px rgba(0,0,0,0.6);
+            border: 1px solid #334155;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .underline {
+            width: 80%;
+            height: 2px;
+            margin: 6px auto 20px auto;
+            background: linear-gradient(90deg, #22c55e, #38bdf8);
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1px solid #4b5563;
+            background: #020617;
+            color: #e5e7eb;
+            font-size: 13px;
+        }
+
+        select:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #22c55e;
+            box-shadow: 0 0 0 1px #22c55e55;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 9px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .btn:hover {
+            filter: brightness(1.05);
+        }
+
+        .result-box {
+            margin-top: 18px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #020617;
+            border: 1px solid #334155;
+            font-size: 13px;
+        }
+
+        .result-title {
+            font-weight: bold;
+            color: #22c55e;
+            margin-bottom: 4px;
+        }
+
+        .ai-title {
+            font-weight: bold;
+            color: #38bdf8;
+            margin: 8px 0 4px 0;
+        }
+
+        .ai-text {
+            white-space: pre-wrap;
+            font-size: 13px;
+            color: #e5e7eb;
+        }
+
+        small {
+            font-size: 11px;
+            color: #9ca3af;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 8px;
+            border: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>SmartStock Inventory Prediction</h1>
+        <div class="underline"></div>
+
+        <form method="POST">
+            <!-- BRANCH -->
+            <div class="form-group">
+                <label><b>Branch</b></label>
+                <select name="branch" required>
+                    <option value="">-- Select Branch --</option>
+                    <option value="0">A</option>
+                    <option value="1">B</option>
+                    <option value="2">C</option>
+                </select>
+            </div>
+
+            <!-- CITY -->
+            <div class="form-group">
+                <label><b>City</b></label>
+                <select name="city" required>
+                    <option value="">-- Select City --</option>
+                    <option value="0">City_1</option>
+                    <option value="1">City_2</option>
+                    <option value="2">City_3</option>
+                </select>
+            </div>
+
+            <!-- CUSTOMER TYPE -->
+            <div class="form-group">
+                <label><b>Customer Type</b></label>
+                <select name="customer" required>
+                    <option value="">-- Select Customer Type --</option>
+                    <option value="0">Member</option>
+                    <option value="1">Normal</option>
+                </select>
+            </div>
+
+            <!-- GENDER -->
+            <div class="form-group">
+                <label><b>Gender</b></label>
+                <select name="gender" required>
+                    <option value="">-- Select Gender --</option>
+                    <option value="0">Female</option>
+                    <option value="1">Male</option>
+                </select>
+            </div>
+
+            <!-- PRODUCT LINE -->
+            <div class="form-group">
+                <label><b>Product Line</b></label>
+                <select name="product" required>
+                    <option value="">-- Select Product Line --</option>
+                    <option value="0">Beverages</option>
+                    <option value="1">Household</option>
+                    <option value="2">Health &amp; Beauty</option>
+                    <option value="3">Bakery</option>
+                    <option value="4">Dairy</option>
+                    <option value="5">Snacks</option>
+                </select>
+            </div>
+
+            <!-- UNIT PRICE -->
+            <div class="form-group">
+                <label><b>Unit Price (₹)</b></label>
+                <input type="number" name="price" step="0.01" min="0" required>
+            </div>
+
+            <!-- QUANTITY -->
+            <div class="form-group">
+                <label><b>Quantity</b></label>
+                <input type="number" name="quantity" min="1" required>
+            </div>
+
+            <!-- RATING -->
+            <div class="form-group">
+                <label><b>Customer Rating (1–10)</b></label>
+                <input type="number" name="rating" step="0.1" min="1" max="10" required>
+            </div>
+
+            <button type="submit" class="btn">Predict</button>
+            <small>After prediction, AI will also give short stock suggestions.</small>
+        </form>
+
+        {% if prediction %}
+        <div class="result-box">
+            <div class="result-title">Predicted Total:</div>
+            <div>{{ prediction }}</div>
+
+            <div class="ai-title">AI Suggestion:</div>
+            <div class="ai-text">
+                {{ ai_text }}
+            </div>
+
+            <!-- ✅ GRAPH SECTION ADDED -->
+            <div class="ai-title">Predicted Sales Trend:</div>
+            <img src="{{ url_for('static', filename='graphs/predicted_trend.png') }}" alt="Sales Trend Graph">
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
